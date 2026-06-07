@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmarks Manager</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-left">
+        <button type="button" id="sidebar-toggle" class="icon-btn" aria-label="Show folders" title="Show/hide folders">
+          ☰
+        </button>
+        <h1>Manage Bookmarks</h1>
+      </div>
+      <div class="header-center">
+        <input type="search" id="search" placeholder="Search by title or URL…" autocomplete="off" />
+      </div>
+      <div class="header-right">
+        <label class="locale-control" for="ui-locale">
+          <span id="ui-locale-label" class="locale-control-label">Language</span>
+          <select id="ui-locale" class="locale-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+          </select>
+        </label>
+        <button type="button" id="refresh-btn" class="btn btn-secondary">Refresh</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-view="explore" role="tab" aria-selected="true">Explore</button>
+      <button type="button" class="tab" data-view="duplicates" role="tab">Duplicates</button>
+      <button type="button" class="tab" data-view="empty" role="tab">Empty folders</button>
+      <button type="button" class="tab" data-view="folder-dupes" role="tab">Duplicate folders</button>
+      <button type="button" class="tab" data-view="organize" role="tab">Organize with AI</button>
+    </nav>
+
+    <div class="toolbar" id="toolbar">
+      <button type="button" id="undo-action" class="btn btn-secondary" disabled>Undo</button>
+      <span id="selection-info" class="selection-info hidden"></span>
+      <button type="button" id="cut-selected" class="btn btn-secondary hidden">Cut</button>
+      <button type="button" id="copy-selected" class="btn btn-secondary hidden">Copy</button>
+      <button type="button" id="paste-items" class="btn btn-secondary hidden">Paste</button>
+      <button type="button" id="delete-selected" class="btn btn-danger hidden">Delete selected</button>
+      <button type="button" id="select-all" class="btn btn-secondary hidden">Select all</button>
+      <button type="button" id="sort-folder" class="btn btn-secondary hidden">Sort A–Z</button>
+      <button type="button" id="sort-folder-recursive" class="btn btn-secondary hidden">Sort A–Z (with subfolders)</button>
+    </div>
+
+    <main class="layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">Folders</div>
+        <div id="folder-tree" class="folder-tree"></div>
+      </aside>
+      <section class="panel" id="panel">
+        <div id="breadcrumb" class="breadcrumb"></div>
+        <div id="content" class="content"></div>
+      </section>
+    </main>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

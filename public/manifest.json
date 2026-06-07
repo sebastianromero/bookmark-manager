@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmarks Manager",
+  "short_name": "Bookmarks",
+  "version": "1.0.0",
+  "description": "Manage Chrome bookmarks: browse folders, search, drag-and-drop reorder, find duplicates, and clean up empty folders.",
+  "minimum_chrome_version": "109",
+  "offline_enabled": true,
+  "permissions": ["bookmarks", "favicon", "storage"],
+  "optional_host_permissions": [
+    "http://127.0.0.1:11434/*",
+    "http://localhost:11434/*"
+  ],
+  "action": {
+    "default_title": "Open Bookmarks Manager",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["_favicon/*"],
+      "matches": ["<all_urls>"],
+      "extension_ids": ["*"]
+    }
+  ]
+}
